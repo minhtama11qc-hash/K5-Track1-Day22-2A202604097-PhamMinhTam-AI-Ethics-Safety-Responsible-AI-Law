@@ -1,4 +1,4 @@
-# 3 · Case study 1 — <!-- Điền tên case -->
+# 3 · Case study 1 — Epic Sepsis Model bỏ sót phần lớn ca nhiễm trùng huyết tại Michigan Medicine
 
 > Brief Case theo [Bước 3a](../docs/04-brief-case.md), rồi Harm Map Worksheet theo [Bước 3b](../docs/05-harm-map.md). Cùng ngành với các case khác, khác sự kiện. Xem [ví dụ Amazon](../docs/02-example.md).
 
@@ -6,26 +6,26 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1. Tổ chức / sản phẩm AI | <!-- Điền --> |
-| 2. Thời gian, địa điểm / bối cảnh | <!-- Điền --> |
-| 3. AI được dùng để làm gì | <!-- Điền --> |
-| 4. Vấn đề hoặc sự kiện đáng chú ý | <!-- Điền: đã xảy ra hay nguy cơ được phân tích --> |
-| 5. Số liệu có nguồn | <!-- Điền: <con số> <đo điều gì>, <phạm vi/thời gian> [số nguồn] --> |
-| 6. Nguồn | <!-- Điền: [1] Tên bài · đơn vị đăng · ngày đăng · đường dẫn --> |
-| 7. Phân biệt bằng chứng và nhận định | <!-- Điền: Đã xác nhận: … · Nhận định của tôi: … · Chưa có bằng chứng: … --> |
+| 1. Tổ chức / sản phẩm AI | Epic Systems Corporation, mô hình **Epic Sepsis Model (ESM)**. Đây là mô hình độc quyền, đi kèm hệ thống hồ sơ bệnh án điện tử (EHR) của Epic và được dùng ở hàng trăm bệnh viện tại Mỹ [1]. Nhóm đánh giá độc lập là các nhà nghiên cứu của Michigan Medicine (University of Michigan) [1]. |
+| 2. Thời gian, địa điểm / bối cảnh | Michigan Medicine, hệ thống y tế học thuật của University of Michigan ở Ann Arbor, Mỹ. Nghiên cứu hồi cứu trên bệnh nhân từ 18 tuổi nhập viện từ 06/12/2018 đến 20/10/2019 [1]. Kết quả công bố ngày 21/06/2021 [1]. |
+| 3. AI được dùng để làm gì | Dự đoán sớm bệnh nhân nội trú có nguy cơ bị nhiễm trùng huyết (sepsis). Khi điểm ESM từ 6 trở lên, hệ thống phát cảnh báo để nhân viên y tế đánh giá bệnh nhân và xử trí sớm [1]. Theo bài, ESM là mô hình hồi quy logistic có phạt (penalized logistic regression) [1]. |
+| 4. Vấn đề hoặc sự kiện đáng chú ý | **Đã xảy ra (kết quả đo được trong nghiên cứu):** khi các nhà nghiên cứu độc lập đánh giá lại ESM trên bệnh nhân thật, mô hình dự đoán kém hơn nhiều so với kỳ vọng. Mô hình bỏ sót phần lớn ca sepsis, đồng thời phát cảnh báo cho gần 1/5 số lượt nhập viện, tạo gánh nặng "alert fatigue" (mệt mỏi vì cảnh báo) cho nhân viên y tế [1].<br>**Nguy cơ được phân tích:** bài cho rằng việc mô hình được dùng rộng rãi dù hiệu quả kém gây lo ngại cho việc xử trí sepsis [1]. |
+| 5. Số liệu có nguồn | - 27.697 bệnh nhân với 38.455 lượt nhập viện được đưa vào nghiên cứu, 06/12/2018–20/10/2019 [1]<br>- 2.552 lượt nhập viện (7%) có sepsis [1]<br>- AUC của ESM ở mức lượt nhập viện là 0,63 (95% CI 0,62–0,64) [1]<br>- ESM không phát hiện được 1.709 bệnh nhân sepsis, tức 67% số ca sepsis [1]<br>- Trong số bệnh nhân sepsis chưa được dùng kháng sinh kịp thời, ESM chỉ phát hiện được 183 người, bằng 7% của 2.552 bệnh nhân sepsis [1]<br>- ESM phát cảnh báo (điểm từ 6 trở lên) cho 6.971 trên 38.455 lượt nhập viện, tức 18% [1] |
+| 6. Nguồn | [1] Wong A, Otles E, Donnelly JP, et al. *External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients* · JAMA Internal Medicine, 2021;181(8):1065–1070 · đăng online 21/06/2021 · https://doi.org/10.1001/jamainternmed.2021.2626 |
+| 7. Phân biệt bằng chứng và nhận định | **Đã xác nhận:** theo đánh giá độc lập tại Michigan Medicine, ESM có AUC 0,63, bỏ sót 67% ca sepsis và phát cảnh báo cho 18% số lượt nhập viện [1]. Tác giả kết luận mô hình phân biệt và hiệu chỉnh kém (poor discrimination and calibration) [1]. ESM là mô hình độc quyền của Epic và đang được dùng ở hàng trăm bệnh viện Mỹ [1].<br>**Nhận định của tôi:** việc ESM là mô hình đóng khiến bên ngoài khó kiểm tra. Bài cũng ghi chỉ có ít thông tin công khai về hiệu quả của mô hình [1]. Vì vậy các bệnh viện khó phát hiện điểm yếu trước khi triển khai, và mô hình kém vẫn có thể được dùng rộng rãi.<br>**Chưa có bằng chứng:** (1) bài không báo cáo bệnh nhân nào bị tổn hại thật (tử vong, biến chứng) do ESM bỏ sót; (2) kết quả chỉ đo tại một hệ thống y tế, chưa biết các bệnh viện khác có kết quả tương tự không; (3) chưa rõ các bệnh viện khác đã đánh giá ESM trước khi dùng hay chưa. |
 
 ## Harm Map Worksheet
 
 | Trường | Phân tích của tôi |
 |---|---|
-| 1. High risk moment | <!-- Điền --> |
-| 2. Stakeholder bị ảnh hưởng | <!-- Điền --> |
-| 3. Failure mode | <!-- Điền: kiểu lỗi trong 8 kiểu + căn cứ --> |
-| 4. Layer bắt đầu lỗi | <!-- Điền: lớp + căn cứ, hoặc "Chưa đủ dữ liệu. Giả thuyết: …" --> |
-| 5. Harm xảy ra là gì? | <!-- Điền: tổn hại với từng bên; đã xảy ra hay nguy cơ --> |
-| 6. Harm lens | <!-- Điền --> |
-| 7. Severity | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 8. Scale | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 9. Probability | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 10. Frequency | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 11. Vì sao? | <!-- Điền: lý do cho các mức ở trường 7–10, dẫn về nguồn --> |
+| 1. High risk moment | Thời điểm ESM tính điểm nguy cơ sepsis cho một bệnh nhân nội trú và quyết định **có phát cảnh báo hay không** (ngưỡng điểm từ 6 trở lên) [1]. Nguy hiểm nhất là khi bệnh nhân đã bắt đầu bị sepsis nhưng điểm ESM dưới ngưỡng: hệ thống im lặng, nhân viên y tế không được nhắc đánh giá và cho kháng sinh sớm. |
+| 2. Stakeholder bị ảnh hưởng | - **Bệnh nhân bị sepsis nhưng ESM không cảnh báo** (người không trực tiếp dùng AI)<br>- **Bệnh nhân không bị sepsis nhưng bị cảnh báo nhầm** (người không trực tiếp dùng AI)<br>- **Bác sĩ, điều dưỡng** nhận và xử lý cảnh báo<br>- **Bệnh viện** đã triển khai ESM, chịu trách nhiệm về chất lượng chăm sóc<br>- **Người thân bệnh nhân** |
+| 3. Failure mode | **Tin AI quá mức (Over reliance).** Căn cứ: tác giả viết rằng ESM được áp dụng rộng rãi dù hiệu quả kém (*"The widespread adoption of the ESM despite its poor performance raises fundamental concerns about sepsis management"*) [1]. Các bệnh viện dùng một mô hình độc quyền mà chỉ có ít thông tin công khai về hiệu quả [1], tức là tin vào công cụ khi chưa có đánh giá độc lập. |
+| 4. Layer bắt đầu lỗi | **Model (có căn cứ):** tác giả kết luận ESM phân biệt và hiệu chỉnh kém (*"poor discrimination and calibration"*), AUC chỉ 0,63 và bỏ sót 67% ca sepsis [1].<br>**Giao diện / UX (giả thuyết):** chưa đủ dữ liệu. Giả thuyết: lớp UX, vì nguồn mô tả ESM cảnh báo cho 18% số lượt nhập viện, tạo gánh nặng "alert fatigue" [1]. Quá nhiều cảnh báo có thể khiến nhân viên y tế bỏ qua cả cảnh báo đúng. Bài không đo nhân viên y tế có thực sự bỏ qua cảnh báo hay không. |
+| 5. Harm xảy ra là gì? | - **Bệnh nhân sepsis bị bỏ sót.** *Đã xảy ra:* 1.709 bệnh nhân sepsis (67%) không được ESM cảnh báo [1]. *Nguy cơ:* chẩn đoán và dùng kháng sinh muộn, bệnh nặng thêm. Bài không báo cáo hậu quả thật lên sức khỏe của những bệnh nhân này.<br>- **Bệnh nhân bị cảnh báo nhầm.** *Nguy cơ:* có thể phải làm xét nghiệm hoặc điều trị không cần thiết. Bài không đo điều này.<br>- **Bác sĩ, điều dưỡng.** *Đã xảy ra:* ESM phát cảnh báo cho 6.971 lượt nhập viện (18%), được tác giả mô tả là gánh nặng alert fatigue lớn [1]. *Nguy cơ:* mệt mỏi và mất lòng tin vào cảnh báo.<br>- **Bệnh viện.** *Nguy cơ:* dùng một công cụ kém hiệu quả mà không biết, ảnh hưởng tới chất lượng chăm sóc và trách nhiệm.<br>- **Người thân.** *Nguy cơ:* chịu hậu quả tinh thần và chi phí nếu bệnh nhân bị điều trị muộn. |
+| 6. Harm lens | **Injury** (tổn hại thể chất): nguy cơ điều trị sepsis muộn với bệnh nhân bị bỏ sót.<br>Phụ: **financial loss**: bệnh viện tốn nguồn lực xử lý cảnh báo nhầm, bệnh nhân có thể phải làm xét nghiệm không cần thiết (nguy cơ, bài không đo). |
+| 7. Severity | Chưa đủ dữ liệu để đánh giá |
+| 8. Scale | Trong nghiên cứu: 27.697 bệnh nhân, 38.455 lượt nhập viện tại một hệ thống y tế; 1.709 bệnh nhân sepsis không được cảnh báo; 6.971 lượt nhập viện nhận cảnh báo [1].<br>Phạm vi triển khai: ESM *"is implemented at hundreds of US hospitals"* [1]. |
+| 9. Probability | Với một bệnh nhân bị sepsis, khả năng ESM **không** cảnh báo là 67% (1.709 bệnh nhân) [1]. Với một lượt nhập viện bất kỳ, khả năng nhận cảnh báo là 18% (6.971/38.455) [1]. |
+| 10. Frequency | Trong khoảng 06/12/2018–20/10/2019 (khoảng 10,5 tháng) tại Michigan Medicine: 2.552 lượt nhập viện có sepsis (7%), trong đó ESM không cảnh báo 1.709 bệnh nhân sepsis; ESM phát cảnh báo cho 6.971 lượt nhập viện [1]. |
+| 11. Vì sao? | **Severity:** bài chỉ đo độ chính xác của mô hình (AUC, tỷ lệ bỏ sót, tỷ lệ cảnh báo), không đo hậu quả lên bệnh nhân như tử vong, biến chứng hay thời gian nằm viện. Vì vậy chưa đủ dữ liệu để chấm mức tổn hại thực tế. Bài chỉ nêu lo ngại chung về xử trí sepsis [1].<br>**Scale, Probability, Frequency:** lấy trực tiếp từ số liệu của bài [1]. Lưu ý các số này chỉ đo tại **một** hệ thống y tế. Câu "hàng trăm bệnh viện" cho biết phạm vi triển khai, không cho biết các bệnh viện khác có tỷ lệ bỏ sót giống vậy hay không. |

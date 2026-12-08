@@ -88,11 +88,10 @@ Giờ tính từ lúc bắt đầu thực hành; trên lịch của slide (trang
 
 ## 1. Thông tin đầu bài
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Lớp: <!-- Điền -->
-- Ngành đã chọn: <!-- Chọn đúng một: HR / tuyển dụng · Giáo dục / AI tutor · Y tế / symptom checker / health assistant · Mobility / autonomous driving · Media / news / social / political assistant · Content creator -->
-
+- Họ và tên: Phạm Minh Tâm
+- Mã học viên: 2A202604097
+- Lớp: L3 - Track1
+- Ngành đã chọn: Y tế
 | Mục | File |
 |---|---|
 | 2. Industry Risk Snapshot | [`ngay-22/2-industry-snapshot.md`](ngay-22/2-industry-snapshot.md) |
