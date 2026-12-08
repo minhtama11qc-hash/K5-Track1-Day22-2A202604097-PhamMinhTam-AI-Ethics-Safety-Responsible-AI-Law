@@ -1,4 +1,4 @@
-# 4 · Case study 2 — <!-- Điền tên case -->
+# 4 · Case study 2 — Thuật toán quản lý sức khỏe dân số thiên lệch chủng tộc (Obermeyer và cộng sự, Science 2019)
 
 > Brief Case theo [Bước 3a](../docs/04-brief-case.md), rồi Harm Map Worksheet theo [Bước 3b](../docs/05-harm-map.md). Cùng ngành với các case khác, khác sự kiện. Xem [ví dụ Amazon](../docs/02-example.md).
 
@@ -6,26 +6,26 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1. Tổ chức / sản phẩm AI | <!-- Điền --> |
-| 2. Thời gian, địa điểm / bối cảnh | <!-- Điền --> |
-| 3. AI được dùng để làm gì | <!-- Điền --> |
-| 4. Vấn đề hoặc sự kiện đáng chú ý | <!-- Điền: đã xảy ra hay nguy cơ được phân tích --> |
-| 5. Số liệu có nguồn | <!-- Điền: <con số> <đo điều gì>, <phạm vi/thời gian> [số nguồn] --> |
-| 6. Nguồn | <!-- Điền: [1] Tên bài · đơn vị đăng · ngày đăng · đường dẫn --> |
-| 7. Phân biệt bằng chứng và nhận định | <!-- Điền: Đã xác nhận: … · Nhận định của tôi: … · Chưa có bằng chứng: … --> |
+| 1. Tổ chức / sản phẩm AI | Một **thuật toán dự đoán thương mại được dùng rộng rãi** mà các hệ thống y tế dùng để tìm và hỗ trợ bệnh nhân có nhu cầu chăm sóc phức tạp [1]. Bài nghiên cứu **không nêu tên** nhà cung cấp hay tên sản phẩm. Nhóm đánh giá độc lập gồm Ziad Obermeyer (University of California, Berkeley) và các cộng sự [1]. |
+| 2. Thời gian, địa điểm / bối cảnh | Hệ thống y tế tại Mỹ (PubMed xếp bài vào chủ đề "United States") [1]. Bài đăng trên tạp chí Science ngày 25/10/2019 [1]. Bối cảnh: các hệ thống y tế dùng thuật toán chấm điểm nguy cơ để quyết định bệnh nhân nào được đưa vào chương trình hỗ trợ chăm sóc thêm [1]. |
+| 3. AI được dùng để làm gì | Chấm **điểm nguy cơ** cho từng bệnh nhân để chọn ra người có nhu cầu sức khỏe phức tạp, được nhận thêm hỗ trợ chăm sóc [1]. Thuật toán dùng **chi phí chăm sóc y tế** dự đoán làm thước đo thay cho mức độ bệnh [1]. |
+| 4. Vấn đề hoặc sự kiện đáng chú ý | **Đã xảy ra (kết quả đo được trong nghiên cứu):** thuật toán thiên lệch chủng tộc rõ rệt. Ở **cùng một mức điểm nguy cơ**, bệnh nhân da đen bệnh nặng hơn đáng kể so với bệnh nhân da trắng, thể hiện qua dấu hiệu bệnh không được kiểm soát [1].<br>**Nguyên nhân bài chỉ ra:** thuật toán dự đoán chi phí chứ không dự đoán bệnh. Do tiếp cận y tế không bình đẳng, xã hội chi ít tiền chăm sóc bệnh nhân da đen hơn bệnh nhân da trắng, nên bệnh nhân da đen bị chấm điểm thấp hơn mức bệnh thật [1]. |
+| 5. Số liệu có nguồn | - Nếu khắc phục chênh lệch, tỷ lệ bệnh nhân da đen được nhận hỗ trợ thêm tăng từ **17,7% lên 46,5%** [1]<br>- Thuật toán ảnh hưởng tới **hàng triệu bệnh nhân** (*"affecting millions of patients"*) [1] |
+| 6. Nguồn | [1] Obermeyer Z, Powers B, Vogeli C, Mullainathan S. *Dissecting racial bias in an algorithm used to manage the health of populations* · Science, 366(6464):447–453 · đăng 25/10/2019 · https://doi.org/10.1126/science.aax2342 · bản đọc miễn phí: https://pubmed.ncbi.nlm.nih.gov/31649194/ |
+| 7. Phân biệt bằng chứng và nhận định | **Đã xác nhận:** thuật toán được dùng rộng rãi, ảnh hưởng hàng triệu bệnh nhân. Ở cùng mức điểm, bệnh nhân da đen bệnh nặng hơn. Khắc phục chênh lệch sẽ đưa tỷ lệ bệnh nhân da đen được hỗ trợ thêm từ 17,7% lên 46,5%. Nguyên nhân là thuật toán dùng chi phí làm thước đo thay cho mức độ bệnh [1].<br>**Nhận định của tôi:** lỗi nằm ở việc chọn thước đo. Chi phí là dữ liệu sẵn có và có vẻ hiệu quả khi đo độ chính xác chung, nên dễ được chọn mà không ai kiểm tra kết quả theo từng nhóm người. Bài cũng cho rằng chọn "thước đo thay thế tiện lợi" có thể là nguồn thiên lệch quan trọng trong nhiều bối cảnh [1].<br>**Chưa có bằng chứng:** (1) bài không nêu tên nhà cung cấp hay sản phẩm; (2) Abstract không đo hậu quả sức khỏe cụ thể (tử vong, nhập viện) của việc bệnh nhân da đen bị chọn thiếu; (3) chưa rõ sau nghiên cứu, nhà cung cấp đã sửa thuật toán hay chưa. |
 
 ## Harm Map Worksheet
 
 | Trường | Phân tích của tôi |
 |---|---|
-| 1. High risk moment | <!-- Điền --> |
-| 2. Stakeholder bị ảnh hưởng | <!-- Điền --> |
-| 3. Failure mode | <!-- Điền: kiểu lỗi trong 8 kiểu + căn cứ --> |
-| 4. Layer bắt đầu lỗi | <!-- Điền: lớp + căn cứ, hoặc "Chưa đủ dữ liệu. Giả thuyết: …" --> |
-| 5. Harm xảy ra là gì? | <!-- Điền: tổn hại với từng bên; đã xảy ra hay nguy cơ --> |
-| 6. Harm lens | <!-- Điền --> |
-| 7. Severity | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 8. Scale | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 9. Probability | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 10. Frequency | <!-- Điền, hoặc: Chưa đủ dữ liệu để đánh giá --> |
-| 11. Vì sao? | <!-- Điền: lý do cho các mức ở trường 7–10, dẫn về nguồn --> |
+| 1. High risk moment | Thời điểm thuật toán chấm điểm nguy cơ và hệ thống y tế dựa vào điểm đó để **chọn bệnh nhân vào chương trình hỗ trợ chăm sóc thêm** [1]. Một bệnh nhân da đen bệnh nặng nhưng chi phí chăm sóc trong quá khứ thấp sẽ bị chấm điểm thấp và không được chọn. |
+| 2. Stakeholder bị ảnh hưởng | - **Bệnh nhân da đen có nhu cầu chăm sóc phức tạp** nhưng bị chấm điểm thấp (người không trực tiếp dùng thuật toán)<br>- **Bệnh nhân da trắng** được chọn vào chương trình (bị ảnh hưởng gián tiếp vì nguồn lực bị phân bổ lệch)<br>- **Hệ thống y tế, bệnh viện** dùng thuật toán để phân bổ nguồn lực<br>- **Bác sĩ, nhân viên chăm sóc** dựa vào danh sách do thuật toán chọn<br>- **Nhà cung cấp thuật toán** |
+| 3. Failure mode | **Thiên lệch (Bias / fairness).** Căn cứ: bài kết luận thuật toán *"exhibits significant racial bias"*: ở cùng một mức điểm, bệnh nhân da đen bệnh nặng hơn đáng kể so với bệnh nhân da trắng [1]. |
+| 4. Layer bắt đầu lỗi | **Model (có căn cứ):** lỗi bắt đầu từ việc chọn mục tiêu dự đoán của mô hình. Bài viết *"the algorithm predicts health care costs rather than illness"*, và chi phí là thước đo lệch vì bệnh nhân da đen được chi ít tiền chăm sóc hơn [1]. Đây là lỗi trong cách thiết kế và huấn luyện mô hình, không phải ở giao diện. |
+| 5. Harm xảy ra là gì? | - **Bệnh nhân da đen.** *Đã xảy ra (đo được trong nghiên cứu):* bị chọn thiếu vào chương trình hỗ trợ; tỷ lệ được hỗ trợ thêm là 17,7% thay vì 46,5% nếu thuật toán không lệch [1]. *Nguy cơ:* bệnh không được kiểm soát tốt, bệnh nặng thêm. Abstract không đo hậu quả sức khỏe cụ thể.<br>- **Hệ thống y tế.** *Đã xảy ra:* nguồn lực chăm sóc thêm bị phân bổ không đúng theo nhu cầu bệnh thật [1]. *Nguy cơ:* rủi ro pháp lý và mất lòng tin của cộng đồng.<br>- **Bác sĩ, nhân viên chăm sóc.** *Nguy cơ:* tin vào danh sách do thuật toán chọn mà không biết danh sách bị lệch.<br>- **Nhà cung cấp.** *Nguy cơ:* tổn hại uy tín, phải sửa sản phẩm. |
+| 6. Harm lens | **Opportunity loss** (mất cơ hội): bệnh nhân da đen mất cơ hội được nhận hỗ trợ chăm sóc thêm.<br>Phụ: **dignity loss** (tổn hại phẩm giá): bị đối xử khác biệt do chủng tộc. **Injury** (nguy cơ): bệnh nặng thêm do không được hỗ trợ kịp. |
+| 7. Severity | Chưa đủ dữ liệu để đánh giá |
+| 8. Scale | Thuật toán ảnh hưởng tới *"millions of patients"* (hàng triệu bệnh nhân) [1]. Bài cũng mô tả đây là cách tiếp cận điển hình của cả ngành (*"typical of this industry-wide approach"*) [1]. |
+| 9. Probability | Với nhóm bệnh nhân da đen, tỷ lệ được nhận hỗ trợ thêm chỉ là 17,7%, trong khi nếu thuật toán không lệch sẽ là 46,5% [1]. Nghĩa là thiên lệch xảy ra **có hệ thống**, không phải ngẫu nhiên. |
+| 10. Frequency | Chưa đủ dữ liệu để đánh giá |
+| 11. Vì sao? | **Severity:** Abstract chỉ đo việc bệnh nhân bị chọn thiếu và mức bệnh ở cùng điểm nguy cơ, không đo hậu quả như tử vong, nhập viện hay biến chứng. Vì vậy chưa đủ dữ liệu để chấm mức tổn hại sức khỏe [1].<br>**Scale:** dẫn câu "affecting millions of patients" trong Abstract [1]. Bài không nêu con số chính xác.<br>**Probability:** dựa trên tỷ lệ 17,7% so với 46,5% [1].<br>**Frequency:** bài là nghiên cứu cắt ngang về cách thuật toán chấm điểm, không cho biết bao nhiêu lần chọn sai xảy ra trong một khoảng thời gian, nên chưa đủ dữ liệu. |
